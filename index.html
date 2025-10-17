@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termo de Retirada — ORLA SCOOTER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-4">
+  <div class="max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-6 md:p-10 space-y-8">
+    <!-- Logo -->
+    <div class="flex justify-center mb-6">
+      <img src="logo.jpg" alt="Logo da Orla Scooter" class="h-16 w-auto">
+    </div>
+
+    <!-- Formulário -->
+    <form id="termoForm" class="space-y-6">
+      <h1 class="text-center text-lg font-bold text-gray-900">ORLA SCOOTER</h1>
+      <h2 class="text-center text-sm font-semibold text-gray-700 mb-4">Termo de Uso e Responsabilidade — Retirada de Produto em Loja</h2>
+
+      <div class="space-y-6">
+        <div>
+          <label class="font-semibold block mb-1">Nome do Cliente:</label>
+          <input type="text" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-orange-500 focus:outline-none" placeholder="Digite o nome completo">
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-1">CPF:</label>
+          <input type="text" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-orange-500 focus:outline-none" placeholder="Digite o CPF">
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-1">Veículo:</label>
+          <input type="text" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-orange-500 focus:outline-none" placeholder="Ex: Triciclo Big">
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-2">Produto(s) Retirado(s):</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <label><input type="checkbox" class="mr-2">Veículo</label>
+            <label><input type="checkbox" class="mr-2">Bateria</label>
+            <label><input type="checkbox" class="mr-2">Carregador</label>
+            <label><input type="checkbox" class="mr-2">Chave de ignição</label>
+            <label><input type="checkbox" class="mr-2">Par de retrovisores</label>
+            <label><input type="checkbox" class="mr-2">Controle</label>
+            <label><input type="checkbox" class="mr-2">Cartão NFC</label>
+            <label><input type="checkbox" class="mr-2">Chaves extras</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label class="font-semibold block mb-1">Nota Fiscal nº:</label>
+            <input type="text" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-orange-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Data da Retirada:</label>
+            <input type="date" class="w-full border border-gray-300 rounded-lg p-2 focus:ring-2 focus:ring-orange-500 focus:outline-none">
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="font-semibold text-gray-800 mb-2">Declaro ainda:</h3>
+        <ol class="list-decimal ml-5 space-y-2 text-sm text-gray-700">
+          <li>Que recebi o(s) item(s) acima mencionado(s) sem avarias aparentes, com todos os acessórios e em perfeito estado, conforme verificado no momento da entrega.</li>
+          <li>Que assumo total responsabilidade pelo transporte, armazenamento, manuseio e conservação do(s) produto(s) a partir do momento da retirada.</li>
+          <li>Que estou ciente de que a ORLA SCOOTERS ELÉTRICAS não se responsabiliza por danos causados ao produto após sua retirada do estabelecimento.</li>
+          <li>Que tive acesso às informações sobre garantia legal e/ou contratual aplicável, bem como instruções de uso do produto.</li>
+        </ol>
+      </div>
+
+      <div class="mt-6">
+        <h3 class="font-semibold text-gray-800 mb-2">Observações:</h3>
+        <div class="space-y-4">
+          <div class="border-b border-gray-400 h-6"></div>
+          <div class="border-b border-gray-400 h-6"></div>
+          <div class="border-b border-gray-400 h-6"></div>
+          <div class="border-b border-gray-400 h-6"></div>
+        </div>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-10">
+        <div>
+          <label class="block font-semibold border-t border-gray-400 pt-8 text-center">Assinatura do Cliente</label>
+        </div>
+        <div>
+          <label class="block font-semibold border-t border-gray-400 pt-8 text-center">Assinatura do Responsável</label>
+        </div>
+      </div>
+
+      <div class="flex justify-center mt-8">
+        <button type="button" onclick="gerarPDF()" class="bg-orange-500 text-white px-8 py-3 rounded-lg hover:bg-orange-600 transition">Gerar PDF</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Importa o html2canvas (necessário para renderizar HTML no PDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <!-- Importa o jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    async function gerarPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "pt", format: "a4" });
+      const container = document.querySelector('.max-w-3xl');
+
+      await doc.html(container, {
+        callback: function (pdf) {
+          pdf.save("termo_retirada.pdf");
+        },
+        x: 20,
+        y: 20,
+        html2canvas: { scale: 0.8, useCORS: true }
+      });
+    }
+  </script>
+</body>
+</html>
